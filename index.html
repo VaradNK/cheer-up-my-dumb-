@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Smile for Rutuuu 🌷</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;font-family:'Trebuchet MS',Arial,sans-serif;background:linear-gradient(135deg,#fff0f6,#f7e8ff,#fff8dc);color:#57364d;text-align:center}
+.card{width:min(92%,620px);margin:30px auto;padding:30px 22px;background:rgba(255,255,255,.84);border-radius:28px;box-shadow:0 15px 45px rgba(154,86,130,.18);position:relative;z-index:2}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:5px 0 12px;color:#d6538d}
+p{font-size:1.08rem;line-height:1.65}
+.photo{width:100%;max-width:470px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.15);margin:12px 0;animation:appear 1.8s ease}
+@keyframes appear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+button{border:0;border-radius:999px;padding:15px 24px;font-size:1rem;font-weight:bold;background:#ff78ad;color:white;cursor:pointer;box-shadow:0 8px 20px rgba(255,120,173,.35);transition:.2s}
+button:hover{transform:scale(1.05)}
+#surprise{display:none;margin-top:24px;animation:appear 1s ease}
+.signature{margin-top:28px;font-weight:bold;color:#a23e70;font-size:1.12rem}
+.float{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:fly linear forwards}
+@keyframes fly{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>🚨🌷 ALERT: A very important smile has gone missing! 🥺💗</h1>
+  <p>🔎 Last seen right here... 👀✨</p>
+  <img class="photo" src="rutuuu.png" alt="A special happy memory">
+  <p><strong>Yep. This one. 🥹🌸💖</strong></p>
+  <p>Apparently, it makes someone's entire day approximately <strong>173% better</strong> 😭☀️🫶</p>
+  <p>So Miss Rutuuu… kindly return it whenever you're ready 🌷🥺🎀<br>No pressure though… tiny smiles are accepted too 🤏😁💗</p>
+  <button onclick="smile()">okay fine, one tiny smile 🥹🌸</button>
+  <section id="surprise">
+    <h1>THERE SHE ISSSS 😭🌷💗✨</h1>
+    <p>Heheeee caught youuu 😌🫵💖</p>
+    <p>Take your time with everything else 🌙🫂🌸<br>The world can wait a little. You just be gentle with yourself, okay? 🥺🧸💗</p>
+    <p>And remember… this cute little smile deserves soooo many happy days 🥹☀️🌻🦋</p>
+    <div class="signature">-always yours varad!!🧿</div>
+  </section>
+</main>
+<script>
+const emojis=["🌷","🌸","💗","✨","🦋","🥹","🎀","🌻","🫶"];
+function burst(){
+  for(let i=0;i<45;i++){
+    const e=document.createElement("span");
+    e.className="float"; e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.fontSize=(18+Math.random()*24)+"px";
+    e.style.animationDuration=(3+Math.random()*4)+"s";
+    e.style.animationDelay=(Math.random()*1.5)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),8000);
+  }
+}
+function smile(){
+  document.getElementById("surprise").style.display="block";
+  burst();
+  setTimeout(()=>document.getElementById("surprise").scrollIntoView({behavior:"smooth"}),150);
+}
+</script>
+</body>
+</html>
